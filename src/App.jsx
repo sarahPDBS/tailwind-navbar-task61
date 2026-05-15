@@ -11,6 +11,7 @@ function App() {
       <nav className="bg-blue-600 text-white p-4">
         <div className="flex justify-between items-center">
           <h1 className="text-xl font-bold">Task 61</h1>
+          <h2 className="text-sm text-gray-500">Navbar component</h2>
 
           <ul className="hidden md:flex space-x-6">
             <li>Home</li>
