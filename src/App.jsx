@@ -7,33 +7,24 @@ function App() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div>
-      <nav className="bg-blue-600 text-white p-4">
-        <div className="flex justify-between items-center">
-          <h1 className="text-xl font-bold">Task 61</h1>
+    <div className="min-h-screen bg-gray-100 p-6">
+      <h1 className="text-2xl font-bold mb-6 text-center">Card Grid Layout</h1>
 
-          <ul className="hidden md:flex space-x-6">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
-
-          <button className="md:hidden text-2xl" onClick={() => setOpen(!open)}>
-            ☰
-          </button>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h2 className="text-lg font-semibold">Card 1</h2>
+          <p className="text-gray-600">This is a simple card.</p>
         </div>
 
-        {open && (
-          <ul className="mt-4 flex flex-col space-y-3 md:hidden">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
-        )}
-      </nav>
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h2 className="text-lg font-semibold">Card 2</h2>
+          <p className="text-gray-600">Another card example.</p>
+        </div>
 
-      <div className="p-6">
-        <h2 className="text-2xl">Page Content</h2>
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h2 className="text-lg font-semibold">Card 3</h2>
+          <p className="text-gray-600">Responsive layout working.</p>
+        </div>
       </div>
     </div>
   );
