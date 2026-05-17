@@ -7,33 +7,30 @@ function App() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div>
-      <nav className="bg-blue-600 text-white p-4">
-        <div className="flex justify-between items-center">
-          <h1 className="text-xl font-bold">Task 61</h1>
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-sm">
+        <h2 className="text-2xl font-bold mb-6 text-center">Login</h2>
 
-          <ul className="hidden md:flex space-x-6">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
+        <form className="space-y-4">
+          <input
+            type="email"
+            placeholder="Email"
+            className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
 
-          <button className="md:hidden text-2xl" onClick={() => setOpen(!open)}>
-            ☰
+          <input
+            type="password"
+            placeholder="Password"
+            className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <button
+            type="submit"
+            className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition"
+          >
+            Login
           </button>
-        </div>
-
-        {open && (
-          <ul className="mt-4 flex flex-col space-y-3 md:hidden">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
-        )}
-      </nav>
-
-      <div className="p-6">
-        <h2 className="text-2xl">Page Content</h2>
+        </form>
       </div>
     </div>
   );
