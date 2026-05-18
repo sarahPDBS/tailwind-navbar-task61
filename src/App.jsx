@@ -3,37 +3,37 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import heroImg from "./assets/hero.png";
 import "./App.css";
+
 function App() {
-  const [open, setOpen] = useState(false);
+  const [count, setCount] = useState(0);
 
   return (
-    <div>
-      <nav className="bg-blue-600 text-white p-4">
-        <div className="flex justify-between items-center">
-          <h1 className="text-xl font-bold">Task 61</h1>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
+      <h1 className="text-3xl font-bold mb-6">Counter App</h1>
 
-          <ul className="hidden md:flex space-x-6">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
+      <p className="text-5xl font-bold mb-6">{count}</p>
 
-          <button className="md:hidden text-2xl" onClick={() => setOpen(!open)}>
-            ☰
-          </button>
-        </div>
+      <div className="flex space-x-4">
+        <button
+          onClick={() => setCount(count - 1)}
+          className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+        >
+          Decrement
+        </button>
 
-        {open && (
-          <ul className="mt-4 flex flex-col space-y-3 md:hidden">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
-        )}
-      </nav>
+        <button
+          onClick={() => setCount(0)}
+          className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600"
+        >
+          Reset
+        </button>
 
-      <div className="p-6">
-        <h2 className="text-2xl">Page Content</h2>
+        <button
+          onClick={() => setCount(count + 1)}
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+        >
+          Increment
+        </button>
       </div>
     </div>
   );
