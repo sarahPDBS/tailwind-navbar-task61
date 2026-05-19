@@ -3,37 +3,27 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import heroImg from "./assets/hero.png";
 import "./App.css";
+
 function App() {
-  const [open, setOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
 
   return (
-    <div>
-      <nav className="bg-blue-600 text-white p-4">
-        <div className="flex justify-between items-center">
-          <h1 className="text-xl font-bold">Task 61</h1>
+    <div
+      className={`min-h-screen flex items-center justify-center ${
+        darkMode ? "bg-gray-900 text-white" : "bg-white text-black"
+      }`}
+    >
+      <div className="text-center">
+        <h1 className="text-3xl font-bold mb-6">
+          {darkMode ? "Dark Mode" : "Light Mode"}
+        </h1>
 
-          <ul className="hidden md:flex space-x-6">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
-
-          <button className="md:hidden text-2xl" onClick={() => setOpen(!open)}>
-            ☰
-          </button>
-        </div>
-
-        {open && (
-          <ul className="mt-4 flex flex-col space-y-3 md:hidden">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
-        )}
-      </nav>
-
-      <div className="p-6">
-        <h2 className="text-2xl">Page Content</h2>
+        <button
+          onClick={() => setDarkMode(!darkMode)}
+          className="px-6 py-2 rounded bg-blue-500 text-white hover:bg-blue-600"
+        >
+          Toggle Mode
+        </button>
       </div>
     </div>
   );
