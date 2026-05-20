@@ -3,37 +3,70 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import heroImg from "./assets/hero.png";
 import "./App.css";
+
 function App() {
-  const [open, setOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    setFormData({
+      name: "",
+      message: "",
+    });
+  };
 
   return (
-    <div>
-      <nav className="bg-blue-600 text-white p-4">
-        <div className="flex justify-between items-center">
-          <h1 className="text-xl font-bold">Task 61</h1>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-6">
+      <h1 className="text-2xl font-bold mb-6">Controlled Form</h1>
 
-          <ul className="hidden md:flex space-x-6">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-md bg-white p-6 rounded shadow mb-6"
+      >
+        <input
+          type="text"
+          name="name"
+          placeholder="Enter your name"
+          value={formData.name}
+          onChange={handleChange}
+          className="w-full mb-4 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
 
-          <button className="md:hidden text-2xl" onClick={() => setOpen(!open)}>
-            ☰
-          </button>
-        </div>
+        <textarea
+          name="message"
+          placeholder="Enter your message"
+          value={formData.message}
+          onChange={handleChange}
+          className="w-full mb-4 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
 
-        {open && (
-          <ul className="mt-4 flex flex-col space-y-3 md:hidden">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
-        )}
-      </nav>
+        <button
+          type="submit"
+          className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600"
+        >
+          Submit
+        </button>
+      </form>
 
-      <div className="p-6">
-        <h2 className="text-2xl">Page Content</h2>
+      <div className="w-full max-w-md bg-white p-4 rounded shadow">
+        <h2 className="font-semibold mb-2">Live Preview:</h2>
+        <p>
+          <strong>Name:</strong> {formData.name || "..."}
+        </p>
+        <p>
+          <strong>Message:</strong> {formData.message || "..."}
+        </p>
       </div>
     </div>
   );
