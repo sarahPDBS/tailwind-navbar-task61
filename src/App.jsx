@@ -3,37 +3,66 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import heroImg from "./assets/hero.png";
 import "./App.css";
+
 function App() {
-  const [open, setOpen] = useState(false);
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+
+  const handleAdd = () => {
+    if (task.trim() === "") return;
+
+    setTasks([...tasks, task]);
+    setTask("");
+  };
+
+  const handleDelete = (index) => {
+    const updatedTasks = tasks.filter((_, i) => i !== index);
+    setTasks(updatedTasks);
+  };
 
   return (
-    <div>
-      <nav className="bg-blue-600 text-white p-4">
-        <div className="flex justify-between items-center">
-          <h1 className="text-xl font-bold">Task 61</h1>
+    <div className="min-h-screen flex flex-col items-center bg-gray-100 p-6">
+      <h1 className="text-2xl font-bold mb-6">To-Do List</h1>
 
-          <ul className="hidden md:flex space-x-6">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
-          </ul>
+      <div className="flex gap-2 mb-6 w-full max-w-md">
+        <input
+          type="text"
+          placeholder="Enter a task"
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+          className="flex-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
 
-          <button className="md:hidden text-2xl" onClick={() => setOpen(!open)}>
-            ☰
-          </button>
-        </div>
+        <button
+          onClick={handleAdd}
+          className="bg-blue-500 text-white px-4 rounded hover:bg-blue-600"
+        >
+          Add
+        </button>
+      </div>
 
-        {open && (
-          <ul className="mt-4 flex flex-col space-y-3 md:hidden">
-            <li>Home</li>
-            <li>About</li>
-            <li>Contact</li>
+      <div className="w-full max-w-md bg-white p-4 rounded shadow">
+        {tasks.length === 0 ? (
+          <p className="text-gray-500 text-center">No tasks yet. Add one!</p>
+        ) : (
+          <ul className="space-y-2">
+            {tasks.map((t, index) => (
+              <li
+                key={index}
+                className="flex justify-between items-center border p-2 rounded"
+              >
+                <span>{t}</span>
+
+                <button
+                  onClick={() => handleDelete(index)}
+                  className="text-red-500 hover:text-red-700"
+                >
+                  Delete
+                </button>
+              </li>
+            ))}
           </ul>
         )}
-      </nav>
-
-      <div className="p-6">
-        <h2 className="text-2xl">Page Content</h2>
       </div>
     </div>
   );
